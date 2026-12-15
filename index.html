@@ -1,11 +1,489 @@
 <!DOCTYPE html>
-<html>
+<html lang="id">
 <head>
-    <title>Goat Production</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Goat Production - Game Edukasi</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f7fc;
+            color: #333;
+        }
+
+        header {
+            background-color: #FFB300;
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #FF8C00, #FFD700);
+            color: white;
+            text-align: center;
+            padding: 50px 20px;
+        }
+
+        .hero h1 {
+            margin-bottom: 12px;
+            font-size: 36px;
+        }
+
+        .hero p {
+            font-size: 17px;
+        }
+
+        .portfolio-title {
+            text-align: center;
+            margin-top: 35px;
+            padding: 0 15px;
+        }
+
+        .portfolio-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            margin: 30px auto;
+            padding: 0 15px;
+            max-width: 1100px;
+        }
+
+        .game-card {
+            background: white;
+            border-radius: 12px;
+            width: 300px;
+            max-width: 100%;
+            padding: 15px;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .game-card h3 {
+            margin-top: 12px;
+            font-size: 18px;
+        }
+
+        .game-frame {
+            position: relative;
+            width: 100%;
+            height: 200px;
+            overflow: hidden;
+            border-radius: 8px;
+            background: #000;
+        }
+
+        .game-frame iframe {
+            display: block;
+            width: 100%;
+            height: 100%;
+            border: none;
+            background: #000;
+        }
+
+        .fullscreen-btn {
+            position: absolute;
+            right: 8px;
+            bottom: 8px;
+            z-index: 5;
+            background: rgba(0, 0, 0, 0.85);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            padding: 9px 12px;
+            font-size: 13px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .fullscreen-btn:hover {
+            background: #FFAA00;
+            color: white;
+        }
+
+        /* Mode fullscreen */
+        .game-frame:fullscreen {
+            width: 100%;
+            height: 100%;
+            max-width: none;
+            max-height: none;
+            border-radius: 0;
+            background: #000;
+        }
+
+        .game-frame:fullscreen iframe {
+            width: 100%;
+            height: 100%;
+        }
+
+        .game-frame:fullscreen .fullscreen-btn {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+        }
+
+        /* Dukungan browser WebKit */
+        .game-frame:-webkit-full-screen {
+            width: 100%;
+            height: 100%;
+            background: #000;
+        }
+
+        .game-frame:-webkit-full-screen iframe {
+            width: 100%;
+            height: 100%;
+        }
+
+        .pricing-section {
+            background: white;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .pricing-section h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .pricing-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .price-box {
+            background: #f8f9fa;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            padding: 15px 10px;
+            width: 180px;
+            text-align: center;
+        }
+
+        .price-box h4 {
+            margin-bottom: 8px;
+        }
+
+        .price-box p {
+            font-size: 14px;
+        }
+
+        .calculator-box {
+            background: #f0f4f8;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .calculator-box h3 {
+            margin-bottom: 15px;
+        }
+
+        input, button {
+            padding: 10px 14px;
+            font-size: 14px;
+            border-radius: 6px;
+        }
+
+        input {
+            border: 1px solid #ccc;
+            width: 100%;
+            max-width: 350px;
+            margin-bottom: 10px;
+        }
+
+        .calculate-btn {
+            background-color: #FFAA00;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        .calculate-btn:hover {
+            background-color: #e69500;
+        }
+
+        #hasil {
+            margin-top: 15px;
+            font-weight: bold;
+            line-height: 1.6;
+            overflow-wrap: anywhere;
+        }
+
+        footer {
+            margin-top: 40px;
+            background: #333;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        /* Tampilan HP */
+        @media (max-width: 600px) {
+            header {
+                padding: 15px 20px;
+            }
+
+            .hero {
+                padding: 40px 15px;
+            }
+
+            .hero h1 {
+                font-size: 28px;
+            }
+
+            .hero p {
+                font-size: 15px;
+            }
+
+            .portfolio-container {
+                gap: 18px;
+            }
+
+            .game-card {
+                width: 100%;
+                max-width: 400px;
+            }
+
+            .pricing-section {
+                margin: 25px 12px;
+                padding: 18px;
+            }
+
+            .price-box {
+                width: calc(50% - 8px);
+            }
+        }
+    </style>
 </head>
+
 <body>
-    <h1>Goat Production</h1>
-    <h2>Solusi Digital Kreatif untuk Game Anda</h2>
-    <p>Kami menyediakan layanan pembuatan Game dengan ide yang sangat teramat luar biasa kreatif.</p>
+
+    <header>
+        <h2>🎮 Goat Production</h2>
+    </header>
+
+    <section class="hero">
+        <h1>Goat Production</h1>
+        <p>Agensi Pembuatan Game PAUD &amp; Web Edukasi Interaktif</p>
+    </section>
+
+    <h2 class="portfolio-title">Portofolio Game Saya</h2>
+
+    <div class="portfolio-container">
+
+        <!-- GAME 1 -->
+        <div class="game-card">
+            <div class="game-frame">
+                <iframe
+                    src="assets/games/Berburu Bola Naga.html"
+                    title="Berburu Bola Naga"
+                    allow="fullscreen"
+                    allowfullscreen>
+                </iframe>
+
+                <button
+                    type="button"
+                    class="fullscreen-btn"
+                    onclick="fullscreenGame(this)">
+                    ⛶ Fullscreen
+                </button>
+            </div>
+
+            <h3>Berburu Bola Naga</h3>
+        </div>
+
+        <!-- GAME 2 -->
+        <div class="game-card">
+            <div class="game-frame">
+                <iframe
+                    src="assets/games/Ngawi Fighter.html"
+                    title="Ngawi Fighter"
+                    allow="fullscreen"
+                    allowfullscreen>
+                </iframe>
+
+                <button
+                    type="button"
+                    class="fullscreen-btn"
+                    onclick="fullscreenGame(this)">
+                    ⛶ Fullscreen
+                </button>
+            </div>
+
+            <h3>Ngawi Fighter</h3>
+        </div>
+
+        <!-- GAME 3 -->
+        <div class="game-card">
+            <div class="game-frame">
+                <iframe
+                    src="assets/games/game3.html"
+                    title="Fuad Spartan"
+                    allow="fullscreen"
+                    allowfullscreen>
+                </iframe>
+
+                <button
+                    type="button"
+                    class="fullscreen-btn"
+                    onclick="fullscreenGame(this)">
+                    ⛶ Fullscreen
+                </button>
+            </div>
+
+            <h3>Fuad Spartan</h3>
+        </div>
+
+    </div>
+
+    <!-- KATALOG HARGA -->
+    <section class="pricing-section">
+        <h2>Katalog &amp; Kalkulator Paket Game</h2>
+
+        <div class="pricing-grid">
+
+            <div class="price-box">
+                <h4>Free Trial</h4>
+                <p><b>Rp0</b></p>
+                <p>1 Game</p>
+            </div>
+
+            <div class="price-box">
+                <h4>Basic</h4>
+                <p><b>Rp100.000</b></p>
+                <p>1 Game</p>
+            </div>
+
+            <div class="price-box">
+                <h4>Standard</h4>
+                <p><b>Rp250.000</b></p>
+                <p>2 Game</p>
+            </div>
+
+            <div class="price-box">
+                <h4>Premium</h4>
+                <p><b>Rp500.000</b></p>
+                <p>3 Game</p>
+            </div>
+
+        </div>
+
+        <div class="calculator-box">
+            <h3>Hitung Estimasi Harga Paket</h3>
+
+            <input
+                type="text"
+                id="paket"
+                placeholder="Ketik: Free Trial / Basic / Standard / Premium"
+                onkeydown="if(event.key === 'Enter') hitung()">
+
+            <br>
+
+            <button
+                type="button"
+                class="calculate-btn"
+                onclick="hitung()">
+                Hitung Harga
+            </button>
+
+            <p id="hasil" aria-live="polite"></p>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Goat Production. Game Edukasi Interaktif.</p>
+    </footer>
+
+    <script>
+        // Fungsi fullscreen setiap game
+        async function fullscreenGame(button) {
+            const gameFrame = button.closest(".game-frame");
+
+            try {
+                if (document.fullscreenElement) {
+                    await document.exitFullscreen();
+                } else if (gameFrame.requestFullscreen) {
+                    await gameFrame.requestFullscreen();
+                } else if (gameFrame.webkitRequestFullscreen) {
+                    gameFrame.webkitRequestFullscreen();
+                } else {
+                    alert("Browser ini belum mendukung fullscreen.");
+                }
+            } catch (error) {
+                console.error("Fullscreen gagal:", error);
+                alert("Fullscreen gagal. Silakan coba lagi.");
+            }
+        }
+
+        // Fungsi kalkulator paket
+        function hitung() {
+            const inputPaket = document.getElementById("paket");
+            const hasil = document.getElementById("hasil");
+
+            const paket = inputPaket.value.trim().toLowerCase();
+
+            const daftarPaket = {
+                "free trial": {
+                    harga: 0,
+                    kuota: "1 Game Coba Gratis"
+                },
+                "basic": {
+                    harga: 100000,
+                    kuota: "1 Game Pilihan"
+                },
+                "standard": {
+                    harga: 250000,
+                    kuota: "2 Game Pilihan"
+                },
+                "premium": {
+                    harga: 500000,
+                    kuota: "3 Game Lengkap"
+                }
+            };
+
+            if (!paket) {
+                hasil.style.color = "red";
+                hasil.textContent = "Silakan masukkan nama paket terlebih dahulu.";
+                return;
+            }
+
+            const pilihan = daftarPaket[paket];
+
+            if (!pilihan) {
+                hasil.style.color = "red";
+                hasil.textContent =
+                    "Paket tidak ditemukan! Pilih Free Trial, Basic, Standard, atau Premium.";
+                return;
+            }
+
+            hasil.style.color = "#247a35";
+            hasil.textContent =
+                "Paket: " +
+                (paket === "free trial"
+                    ? "Free Trial"
+                    : paket.charAt(0).toUpperCase() + paket.slice(1)) +
+                " | Total: Rp " +
+                pilihan.harga.toLocaleString("id-ID") +
+                " | Fasilitas: " +
+                pilihan.kuota;
+        }
+    </script>
+
 </body>
 </html>
